@@ -121,7 +121,9 @@ def main_impl():
 
         # Access TAP_XERO_REFRESH_TOKEN from Google Secret Manager
         LOGGER.info("Getting TAP_XERO_REFRESH_TOKEN from Google Secret Manager")
-        client = secretmanager.SecretManagerServiceClient.from_service_account_file(os.getenv("GOOGLE_APPLICATION_CREDENTIALS"))
+        # Application Default Credentials: GOOGLE_APPLICATION_CREDENTIALS may name a service-account key or a
+        # workload identity federation (external_account) config; from_service_account_file accepted only a key.
+        client = secretmanager.SecretManagerServiceClient()
         secret_TAP_XERO_REFRESH_TOKEN = f"{os.environ['SECRET_XERO_REFRESH_TOKEN']}/versions/latest"
         secret_XERO_OAUTH_CREDENTIALS = f"{os.environ['SECRET_XERO_OAUTH_CREDENTIALS']}/versions/latest"
         response = client.access_secret_version(request={"name": secret_TAP_XERO_REFRESH_TOKEN})
