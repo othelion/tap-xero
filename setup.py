@@ -10,7 +10,7 @@ setup(name="tap-xero",
       py_modules=["tap_xero"],
       install_requires=[
           "singer-python==5.9.1",
-          "requests==2.20.0",
+          "requests==2.34.2",
           "google-cloud-secret-manager==2.16.4",
       ],
       extras_require={
